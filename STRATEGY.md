@@ -1,6 +1,6 @@
 # DAYMAKER: Strategy v2 (current plan)
 
-**Date:** 30 Nov 2026 · **Status:** Recommended direction, awaiting founder go-ahead
+**Date:** 30 Nov 2026 · **Status:** Approved 30 Nov 2026. Stage 0 MVP built (see README.md); next: deploy and start outreach (OUTREACH.md)
 **Supersedes:** the v1 "quote chaser" plan (archived in `archive/v1-quote-chaser/`).
 
 > Tags: **[V]** verified primary source · **[R]** reported by a third party or vendor survey · **[E]** our estimate. Sources at the bottom.
