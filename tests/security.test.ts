@@ -134,6 +134,21 @@ describe("business isolation", () => {
   });
 });
 
+describe("billing fields", () => {
+  it("owners cannot change their own billing fields", async () => {
+    const res = await a.client.from("businesses").update({ stripe_customer_id: "cus_fake", subscription_status: "active" }).eq("id", a.businessId);
+    expect(res.error).not.toBeNull();
+  });
+  it("the public cannot see billing fields or Stripe events", async () => {
+    const cols = await anon.from("businesses").select("stripe_customer_id").eq("slug", a.slug);
+    expect(cols.error).not.toBeNull();
+    const events = await anon.from("stripe_events").select("*");
+    expect(events.data ?? []).toEqual([]);
+    const ownerView = await a.client.from("stripe_events").select("*");
+    expect(ownerView.data ?? []).toEqual([]);
+  });
+});
+
 describe("public (signed-out) access", () => {
   it("can read public pages and jobs", async () => {
     const biz = await anon.from("businesses").select("name").eq("slug", a.slug).single();

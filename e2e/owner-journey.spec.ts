@@ -18,6 +18,8 @@ test("owner signs up, publishes a job, gets a review and a quote request", async
   await page.getByLabel("WhatsApp number").fill("07700 900123");
   await page.getByRole("button", { name: "Create my page" }).click();
   await expect(page.getByText("Your page is live.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Get your page working" })).toBeVisible();
+  await expect(page.getByText("1 of 5")).toBeVisible();
 
   // Add a job
   await page.getByRole("link", { name: "Add a job" }).click();
@@ -36,6 +38,12 @@ test("owner signs up, publishes a job, gets a review and a quote request", async
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Publish to my page" }).click();
   await expect(page.getByText("Live on your page.")).toBeVisible();
+
+  // Fix a typo in the caption
+  await page.getByText("Edit details").click();
+  await page.getByLabel("Caption", { exact: true }).fill("Moss gone, joints re-sanded. Looks brand new.");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Saved. Your page is updated.")).toBeVisible();
 
   // The video maker loads
   await expect(page.getByRole("button", { name: /Make my video/ })).toBeEnabled({ timeout: 15_000 });
@@ -67,6 +75,7 @@ test("owner signs up, publishes a job, gets a review and a quote request", async
   await expect(cpage.getByRole("heading", { name: "Brightside Exterior Cleaning" })).toBeVisible();
   await expect(cpage.getByRole("heading", { name: "Driveway clean" })).toBeVisible();
   await expect(cpage.getByText("Driveway looks brand new.")).toBeVisible();
+  await expect(cpage.getByText("Moss gone, joints re-sanded. Looks brand new.")).toBeVisible();
   await expect(cpage.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", /wa\.me\/447700900123/);
   await expect(cpage.getByRole("link", { name: /Made with DAYMAKER/ })).toBeVisible();
   await cpage.getByLabel("Your name").fill("Gareth");
@@ -81,6 +90,19 @@ test("owner signs up, publishes a job, gets a review and a quote request", async
   await expect(page.getByText("Gareth")).toBeVisible();
   await expect(page.getByText("Patio clean please")).toBeVisible();
   await expect(page.getByText("Driveway looks brand new.")).toBeVisible();
+
+  // Checklist moved on (job added + review asked)
+  await expect(page.getByText(/[3-5] of 5/)).toBeVisible();
+
+  // Plan page works without payment keys
+  await page.goto("/app/billing");
+  await expect(page.getByText("Pro is coming soon")).toBeVisible();
+
+  // Email settings toggle
+  await page.goto("/app/settings");
+  await page.getByLabel("Email me when someone asks for a quote or leaves a review").uncheck();
+  await page.getByRole("button", { name: "Save email settings" }).click();
+  await expect(page.getByText("Saved. Emails are off.")).toBeVisible();
 
   // Export works
   const exported = await page.request.get("/app/export");
@@ -106,6 +128,8 @@ test("signed-out visitors cannot open the dashboard", async ({ page }) => {
 test("landing page and free tool load", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Your best work/ })).toBeVisible();
+  await page.goto("/pricing");
+  await expect(page.getByRole("heading", { name: "Simple pricing" })).toBeVisible();
   await page.goto("/tools/before-after-video");
   await page.getByLabel("Before photo").setInputFiles({ name: "b.jpg", mimeType: "image/jpeg", buffer: await makePhoto(page, "#333333") });
   await page.getByLabel("After photo").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer: await makePhoto(page, "#eeeeee") });

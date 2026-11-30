@@ -4,6 +4,8 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { firstError, quoteSchema } from "@/lib/validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
+import { after } from "next/server";
+import { notifyQuoteRequest } from "@/lib/notify";
 
 export type QuoteState = { error?: string | null; ok?: string | null } | null;
 
@@ -32,5 +34,6 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
     p_message: message,
   });
   if (error) return { error: "Sorry, that didn't send. Please try again or use WhatsApp." };
+  after(() => notifyQuoteRequest(slug, { name, contact, message: message || null }));
   return { ok: "Thanks! Your request has been sent. They'll be in touch soon." };
 }

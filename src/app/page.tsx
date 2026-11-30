@@ -109,7 +109,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           <div className="mt-12 rounded-[var(--radius-card)] bg-deep p-8 text-white">
             <h2 className="font-display text-3xl font-extrabold">Free to start. Free to keep.</h2>
             <p className="mt-2 max-w-2xl text-white/85">
-              Your page, jobs, reviews and videos are free. A Pro plan with your own web address and no DAYMAKER branding is coming soon.
+              Your page, jobs, reviews and videos are free. Pro is £8 a month for no DAYMAKER branding, watermark-free videos and every job on your page.
             </p>
             <Link href="/login" className={`${buttonStyles.sun} mt-6`}>
               Get your free page

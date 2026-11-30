@@ -10,6 +10,7 @@ import { photoUrl } from "@/lib/photos";
 import { siteHost } from "@/lib/env";
 import { deleteJob } from "../../actions";
 import { ReviewRequest } from "./review-request";
+import { EditJob } from "./edit-job";
 
 export const metadata: Metadata = { title: "Job" };
 
@@ -66,6 +67,8 @@ export default async function JobPage({
         <p className="mb-4 mt-1 text-muted">Creates a one-time link for this customer. Their review appears on your page.</p>
         <ReviewRequest jobId={job.id} businessName={business.name} hasGoogle={Boolean(business.google_review_url)} />
       </Card>
+
+      <EditJob job={job} />
 
       <form action={deleteJob} className="flex justify-end">
         <input type="hidden" name="id" value={job.id} />

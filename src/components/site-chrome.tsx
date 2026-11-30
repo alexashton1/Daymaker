@@ -32,6 +32,9 @@ export function SiteFooter() {
           <Link href="/tools/before-after-video" className="hover:text-ink">
             Free video tool
           </Link>
+          <Link href="/pricing" className="hover:text-ink">
+            Pricing
+          </Link>
           <Link href="/privacy" className="hover:text-ink">
             Privacy
           </Link>

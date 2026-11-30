@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const RESERVED_SLUGS = new Set([
   "app", "api", "auth", "login", "logout", "signup", "admin", "tools", "r", "p", "legal",
-  "privacy", "terms", "pricing", "about", "help", "support", "blog", "settings", "static",
+  "privacy", "terms", "pricing", "billing", "webhook", "about", "help", "support", "blog", "settings", "static",
   "daymaker", "www", "mail", "dashboard", "account", "favicon-ico", "robots-txt", "sitemap-xml",
 ]);
 

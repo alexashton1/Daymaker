@@ -86,3 +86,29 @@ export async function suggestCaption(input: {
     after,
   });
 }
+
+export type EditJobState = { error?: string | null; ok?: string | null } | null;
+
+export async function updateJob(_prev: EditJobState, formData: FormData): Promise<EditJobState> {
+  const business = await requireBusiness();
+  const id = String(formData.get("id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const caption = String(formData.get("caption") ?? "").trim();
+  const location = String(formData.get("location") ?? "").trim();
+  if (title.length < 2 || title.length > 80) return { error: "Give the job a short title (2-80 characters)" };
+  if (caption.length > 600) return { error: "Keep the caption under 600 characters" };
+  if (location.length > 60) return { error: "Keep the area under 60 characters" };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("jobs")
+    .update({ title, caption: caption || null, location: location || null })
+    .eq("id", id)
+    .eq("business_id", business.id)
+    .select("id");
+  if (error || !data?.length) return { error: "We couldn't save that. Please try again." };
+  revalidatePath(`/app/jobs/${id}`);
+  revalidatePath("/app");
+  revalidatePath(`/${business.slug}`);
+  return { ok: "Saved. Your page is updated." };
+}

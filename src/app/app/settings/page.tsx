@@ -5,12 +5,12 @@ import { requireBusiness, requireUser } from "@/lib/data";
 import { siteHost } from "@/lib/env";
 import { BusinessForm } from "../business-form";
 import { updateBusiness } from "../business-actions";
-import { deleteAccount } from "../actions";
+import { deleteAccount, setNotifications } from "../actions";
 
 export const metadata: Metadata = { title: "Settings" };
 
-export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ delete?: string }> }) {
-  const [{ delete: deleteFlag }, business, user] = await Promise.all([searchParams, requireBusiness(), requireUser()]);
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ delete?: string; emails?: string }> }) {
+  const [{ delete: deleteFlag, emails }, business, user] = await Promise.all([searchParams, requireBusiness(), requireUser()]);
   return (
     <div className="flex flex-col gap-6">
       <Link href="/app" className="inline-flex min-h-11 items-center text-sm font-semibold text-deep">
@@ -22,9 +22,31 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <BusinessForm action={updateBusiness} business={business} submitLabel="Save changes" host={siteHost()} />
       </Card>
       <Card>
+        <h2 className="font-display text-xl font-extrabold">Emails</h2>
+        <form action={setNotifications} className="mt-3 flex flex-col gap-3">
+          <label className="flex min-h-11 items-center gap-3">
+            <input type="checkbox" name="notify_owner" defaultChecked={business.notify_owner} className="h-5 w-5 accent-deep" />
+            <span>Email me when someone asks for a quote or leaves a review</span>
+          </label>
+          {emails ? (
+            <p role="status" className="text-sm font-medium text-good">
+              Saved. Emails are {emails === "on" ? "on" : "off"}.
+            </p>
+          ) : null}
+          <button type="submit" className={buttonStyles.ghost}>
+            Save email settings
+          </button>
+        </form>
+      </Card>
+      <Card>
         <h2 className="font-display text-xl font-extrabold">Your account</h2>
         <p className="mt-1 text-muted">Signed in as {user.email}</p>
-        <p className="mt-1 text-muted">Plan: {business.plan === "pro" ? "Pro" : "Free"}</p>
+        <p className="mt-1 text-muted">
+          Plan: {business.plan === "pro" ? "Pro" : "Free"} ·{" "}
+          <Link href="/app/billing" className="font-semibold text-deep underline">
+            {business.plan === "pro" ? "Manage" : "See Pro"}
+          </Link>
+        </p>
         <a href="/app/export" download className={`${buttonStyles.ghost} mt-4`}>
           Download all my data
         </a>

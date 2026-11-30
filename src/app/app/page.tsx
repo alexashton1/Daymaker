@@ -28,11 +28,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const supabase = await createClient();
   const weekAgo = isoDaysAgo(6);
 
-  const [jobsRes, statsRes, quotesRes, reviewsRes] = await Promise.all([
+  const [jobsRes, statsRes, quotesRes, reviewsRes, allViewsRes, requestsRes] = await Promise.all([
     supabase.from("jobs").select("*").eq("business_id", business.id).order("created_at", { ascending: false }),
     supabase.from("page_stats").select("views, quote_clicks").eq("business_id", business.id).gte("day", weekAgo),
     supabase.from("quote_requests").select("*").eq("business_id", business.id).order("created_at", { ascending: false }).limit(20),
     supabase.from("reviews").select("*").eq("business_id", business.id).order("created_at", { ascending: false }).limit(20),
+    supabase.from("page_stats").select("views").eq("business_id", business.id).gt("views", 0).limit(1),
+    supabase.from("review_requests").select("token", { count: "exact", head: true }).eq("business_id", business.id),
   ]);
   const jobs = (jobsRes.data ?? []) as Job[];
   const quotes = (quotesRes.data ?? []) as Quote[];
@@ -40,6 +42,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const views = (statsRes.data ?? []).reduce((t, r) => t + r.views, 0);
   const quoteTaps = (statsRes.data ?? []).reduce((t, r) => t + r.quote_clicks, 0) + quotes.filter((q) => isWithinDays(q.created_at, 7)).length;
   const pageUrl = `${SITE_URL}/${business.slug}`;
+  const checklist = [
+    { done: true, label: "Create your page" },
+    { done: jobs.length > 0, label: "Add your first before and after", href: "/app/jobs/new" },
+    { done: jobs.length >= 3, label: "Add 3 jobs (pages with 3+ jobs look established)", href: "/app/jobs/new" },
+    { done: (allViewsRes.data ?? []).length > 0, label: "Put your link in your Instagram bio and Google profile" },
+    { done: (requestsRes.count ?? 0) > 0 || reviews.length > 0, label: "Ask a happy customer for a review", href: jobs[0] ? `/app/jobs/${jobs[0].id}` : undefined },
+  ];
+  const doneCount = checklist.filter((c) => c.done).length;
 
   return (
     <div className="flex flex-col gap-6">
@@ -54,6 +64,40 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <h1 className="font-display text-3xl font-extrabold tracking-tight">{business.name}</h1>
         <p className="mt-1 text-muted">{jobs.length === 0 ? "Let's get your first job on your page." : "Here's how your page is doing."}</p>
       </div>
+
+      {doneCount < checklist.length ? (
+        <Card>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="font-display text-xl font-extrabold">Get your page working</h2>
+            <span className="text-sm font-semibold text-muted">
+              {doneCount} of {checklist.length}
+            </span>
+          </div>
+          <div className="mt-3 h-2 rounded-full bg-mist" aria-hidden="true">
+            <div className="h-2 rounded-full bg-sun transition-all" style={{ width: `${(doneCount / checklist.length) * 100}%` }} />
+          </div>
+          <ul className="mt-4 flex flex-col gap-1">
+            {checklist.map((item) => (
+              <li key={item.label} className="flex items-center gap-3">
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${item.done ? "bg-good text-white" : "border-2 border-line"}`}
+                  aria-hidden="true"
+                >
+                  {item.done ? "✓" : ""}
+                </span>
+                {item.href && !item.done ? (
+                  <Link href={item.href} className="flex min-h-11 items-center font-semibold text-deep underline underline-offset-4">
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span className={`flex min-h-11 items-center ${item.done ? "text-muted line-through" : "font-semibold"}`}>{item.label}</span>
+                )}
+                <span className="sr-only">{item.done ? "(done)" : "(to do)"}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-[var(--radius-card)] bg-deep p-4 text-white">

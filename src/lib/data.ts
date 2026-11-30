@@ -16,6 +16,7 @@ export type Business = {
   google_review_url: string | null;
   brand_color: string;
   plan: "free" | "pro";
+  notify_owner: boolean;
   created_at: string;
 };
 

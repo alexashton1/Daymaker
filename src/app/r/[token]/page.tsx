@@ -46,7 +46,6 @@ export default async function ReviewPage({ params }: { params: Promise<{ token: 
           <div className="mt-6">
             <ReviewForm
               token={token}
-              slug={request.business_slug}
               defaultName={request.customer_name ?? ""}
               businessName={request.business_name}
               googleUrl={request.google_review_url}

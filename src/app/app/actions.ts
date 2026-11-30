@@ -84,3 +84,12 @@ export async function deleteAccount(formData: FormData) {
   await supabase.auth.signOut();
   redirect("/?deleted=1");
 }
+
+export async function setNotifications(formData: FormData) {
+  const user = await requireUser();
+  const on = formData.get("notify_owner") === "on";
+  const supabase = await createClient();
+  await supabase.from("businesses").update({ notify_owner: on }).eq("owner_id", user.id);
+  revalidatePath("/app/settings");
+  redirect(`/app/settings?emails=${on ? "on" : "off"}`);
+}

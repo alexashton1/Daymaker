@@ -6,13 +6,11 @@ import { submitReview } from "./actions";
 
 export function ReviewForm({
   token,
-  slug,
   defaultName,
   businessName,
   googleUrl,
 }: {
   token: string;
-  slug: string;
   defaultName: string;
   businessName: string;
   googleUrl: string | null;
@@ -40,7 +38,6 @@ export function ReviewForm({
   return (
     <form action={formAction} className="flex flex-col gap-5">
       <input type="hidden" name="token" value={token} />
-      <input type="hidden" name="slug" value={slug} />
       <fieldset>
         <legend className="text-sm font-semibold">Your rating</legend>
         <div className="mt-2 flex gap-1">
