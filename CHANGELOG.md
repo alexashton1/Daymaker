@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0] - 2026-12-01
+### Added
+- Email alerts to owners for new quote requests and reviews, with an on/off setting.
+- Weekly Monday summary email (Vercel Cron, protected by `CRON_SECRET`).
+- Pro plan billing with Stripe: checkout, customer portal, a verified and idempotent webhook, and a pricing page.
+- Getting-started checklist on the dashboard; editing a job's title, area and caption.
+- Admin tool to hand a page over to its owner's email.
+- Web app manifest and icons.
+- CONTENT_PLAN.md (14 days of videos) and MORNING.md (today's action plan).
+- Tests for emails, billing, the weekly summary, page handover and billing-field security (40 total), plus the extended browser journey.
+### Security
+- The business for a review email comes from the review link in the database, never from the submitted form.
+
 ## [0.3.0] - 2026-11-30
 ### Added
 - Stage 0 MVP: email-code sign-in, business setup, add a job with before/after photos, AI captions (Claude, with a template fallback), public pages with a drag-to-compare slider, reviews and a quote form, an in-browser 8-second video maker, one-time review links, a dashboard with page stats, data export, account deletion, admin page, free before/after video tool, landing page, privacy and terms pages.

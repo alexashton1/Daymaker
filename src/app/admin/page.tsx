@@ -5,11 +5,13 @@ import { Card, Logo } from "@/components/ui";
 import { isAdminEmail, requireUser } from "@/lib/data";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isoTimeDaysAgo } from "@/lib/time";
+import { buttonStyles, inputStyles } from "@/components/ui";
+import { handOver } from "./actions";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 
-export default async function AdminPage() {
-  const user = await requireUser();
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ handed?: string; error?: string }> }) {
+  const [user, params] = await Promise.all([requireUser(), searchParams]);
   if (!isAdminEmail(user.email)) notFound();
   const admin = createAdminClient();
   const weekAgo = isoTimeDaysAgo(7);
@@ -55,6 +57,35 @@ export default async function AdminPage() {
           </Card>
         ))}
       </div>
+      <h2 className="mt-8 font-display text-xl font-extrabold">Hand a page over to its owner</h2>
+      <Card className="mt-3">
+        <p className="text-muted">
+          Built a page for someone? Sign up with an alias like you+brightside@gmail.com, build it, then move it to the owner&apos;s email here. They sign in with a code
+          sent to that email.
+        </p>
+        <form action={handOver} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+          <label className="sr-only" htmlFor="h-slug">
+            Page address
+          </label>
+          <input id="h-slug" name="slug" required placeholder="page address, e.g. brightside" className={inputStyles} />
+          <label className="sr-only" htmlFor="h-email">
+            Owner email
+          </label>
+          <input id="h-email" name="email" type="email" required placeholder="owner@email.com" className={inputStyles} />
+          <button className={buttonStyles.primary}>Hand over</button>
+        </form>
+        {params.handed ? (
+          <p role="status" className="mt-3 font-medium text-good">
+            Done: {params.handed}
+          </p>
+        ) : null}
+        {params.error ? (
+          <p role="alert" className="mt-3 font-medium text-bad">
+            {params.error}
+          </p>
+        ) : null}
+      </Card>
+
       <h2 className="mt-8 font-display text-xl font-extrabold">Newest pages</h2>
       <Card className="mt-3 overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
