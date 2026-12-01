@@ -6,4 +6,8 @@ export function siteHost() {
   return SITE_URL.replace(/^https?:\/\//, "");
 }
 
-export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "hello@example.com";
+/** Optional. When empty, the site shows no support email anywhere. */
+export const SUPPORT_EMAIL = (process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "").trim();
+
+/** Optional. Who runs DAYMAKER, shown on the privacy page when set (e.g. a company name). */
+export const OPERATOR_NAME = (process.env.NEXT_PUBLIC_OPERATOR_NAME ?? "").trim();

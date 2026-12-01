@@ -53,9 +53,8 @@ Start a session and say **"Let's deploy"**. I'll walk you through each screen. R
 
 **Costs once live:** Vercel Pro about £16/month (required for a business). Supabase is free to start; Pro at about £20/month when real customers rely on it. Everything else is free at your size.
 
-## 📝 4. Legal basics (20 min)
-1. Pay the ICO data protection fee (about £52/year): https://ico.org.uk/for-organisations/data-protection-fee/
-2. Tell me your **name (or company name) and a contact address** for the privacy page, and which **support email** to show.
+## 📝 4. Legal basics (before public launch, not today)
+Personal details are kept off the site for now. Before the site is public, UK law needs the privacy page to say who runs it and how to contact them. A **business name and a business email** are enough; no home address. Set them as `NEXT_PUBLIC_OPERATOR_NAME` and `NEXT_PUBLIC_SUPPORT_EMAIL`, then pay the ICO data protection fee (about £52/year): https://ico.org.uk/for-organisations/data-protection-fee/
 
 ## 📣 5. First outreach (45 min) — the most important thing today
 Follow [OUTREACH.md](OUTREACH.md):
@@ -71,8 +70,8 @@ Script is in [CONTENT_PLAN.md](CONTENT_PLAN.md) → "Day 1". Phone, natural ligh
 ## Decisions I need from you (reply in one message)
 1. **Name:** keep DAYMAKER, or a new one?
 2. **Domain** you bought.
-3. **Operator name and address** for the privacy page, and a **support email**.
-4. **AI captions:** turn on now (needs an Anthropic key, roughly 1p per caption), or later?
+3. ~~Operator name and support email~~ (kept off for now; needed before public launch).
+4. ~~AI captions~~ (later).
 5. **Shall I open a pull request** to merge this work into your main branch? (Everything is safely on the branch `claude/daymaker-market-research-7f1a9w`.)
 
 ## What I'll do next (once you're back)

@@ -21,8 +21,12 @@ export default function Terms() {
       <p>DAYMAKER is provided as it is. We work hard to keep it running and your data safe, but we can&apos;t promise it will never be interrupted. Our liability is limited to the amount you&apos;ve paid us in the last 12 months.</p>
       <h2>Leaving</h2>
       <p>You can download your data and delete your account at any time from Settings.</p>
-      <h2>Contact</h2>
-      <p>{SUPPORT_EMAIL}</p>
+      {SUPPORT_EMAIL ? (
+        <>
+          <h2>Contact</h2>
+          <p>{SUPPORT_EMAIL}</p>
+        </>
+      ) : null}
     </LegalPage>
   );
 }

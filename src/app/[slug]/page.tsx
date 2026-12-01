@@ -223,10 +223,16 @@ export default async function PublicPage({ params }: Props) {
         ) : null}
         <p className="text-center text-xs text-muted">
           Photos shared with customers&apos; permission. Want something removed?{" "}
-          <a className="underline" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Removal request: ${business.slug}`)}`}>
-            Tell us
-          </a>
-          .
+          {SUPPORT_EMAIL ? (
+            <>
+              <a className="underline" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Removal request: ${business.slug}`)}`}>
+                Tell us
+              </a>
+              .
+            </>
+          ) : (
+            <>Ask {business.name} and they&apos;ll take it down.</>
+          )}
         </p>
       </main>
     </div>
